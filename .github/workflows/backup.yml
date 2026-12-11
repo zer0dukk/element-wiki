@@ -1,0 +1,29 @@
+name: weekly-backup
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download wiki data and images
+        env:
+          URL: https://ygrxzkjxiaaiozcyoier.supabase.co
+          KEY: sb_publishable_FlnIpnt_manWubDtkGKp7A_lh2PgiYX
+        run: |
+          set -e
+          mkdir -p backup/images
+          curl -sf "$URL/rest/v1/characters?select=*" -H "apikey: $KEY" -o backup/characters.json
+          curl -sf "$URL/rest/v1/assignments?select=*" -H "apikey: $KEY" -o backup/assignments.json
+          jq -r '.[].images[]?' backup/characters.json | sort -u | while read -r p; do
+            curl -sf "$URL/storage/v1/object/public/images/$p" -o "backup/images/$p" || echo "skip $p"
+          done
+          echo "characters: $(jq length backup/characters.json)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wiki-backup-${{ github.run_number }}
+          path: backup
+          retention-days: 90
