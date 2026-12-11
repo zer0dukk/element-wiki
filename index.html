@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<style>[hidden]{display:none!important}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>원소 캐릭터 위키</title>
@@ -9,175 +8,204 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121318);--ink:light-dark(#16171d,#eef0f5);--mut:light-dark(#5d6270,#a3a8b5);--line:light-dark(#e3e5ea,#2b2e38);--card:light-dark(#f4f5f8,#1b1d25);--acc:#ff4d6d;--band:#16171d}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mut:#6b6b6b;--line:#e2e2e2;--soft:#f5f5f5;--p1:#ffe4eb;--p2:#ece5fb;--p3:#e3f1fd;--p4:#d9dff2}
+[hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-.scroll{overflow-x:auto}
-h1,h2,h3{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1,h2,h3{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-header{background:var(--band);color:#fff}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-block:14px}
-header h1{font-size:clamp(30px,5vw,44px);margin-right:auto}
-header h1 span{color:var(--acc)}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{color:#c9ccd6;text-decoration:none;padding:10px 14px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
-nav a[aria-current=page]{background:#fff;color:#16171d;font-weight:700}
-.me{background:none;border:1px solid #444856;color:#fff;border-radius:10px;padding:8px 12px;min-height:44px}
-.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:700}
-.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.btn.danger{background:none;color:#e03131;border:1px solid #e03131}
-.btn:disabled{opacity:.5;cursor:default}
-#status{padding:10px 16px;background:#fff3bf;color:#5c4400;text-align:center;font-size:15px}
+.scroll{overflow-x:auto}
+
+header{border-bottom:2px solid var(--ink);background:var(--bg);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:12px}
+header h1{font-size:clamp(26px,4vw,36px);margin-right:auto;letter-spacing:-.5px}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{color:var(--mut);text-decoration:none;padding:8px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink);border-radius:0}
+.me{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 8px;min-height:44px}
+.chip{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:inline-block;flex:none}
+
+.btn{background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:10px;padding:10px 18px;min-height:44px;font-weight:700}
+.btn:hover{background:#333}
+.btn.ghost{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.danger{background:var(--bg);color:#b00020;border-color:#e6b3bb}
+.btn:disabled{opacity:.45;cursor:default}
+#status{padding:10px 16px;background:var(--soft);text-align:center;font-size:15px;border-bottom:1px solid var(--line)}
 #status:empty{display:none}
-section[hidden]{display:none}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:20px 0 12px}
+
+/* pick */
+.pick{max-width:720px;margin:56px auto;text-align:center;padding:0 16px}
+.pick h2{font-size:clamp(34px,6vw,52px)}
+.pick p{color:var(--mut);margin:10px 0 28px}
+.gate{display:flex;gap:8px;max-width:380px;margin:28px auto 0}
+.gate input{flex:1;font-size:18px;letter-spacing:4px;text-align:center}
+.gerr{color:#b00020;min-height:1.6em;margin:8px 0}
+#viewBtn{min-width:180px}
+.menu{display:grid;gap:8px;max-width:360px}
+.menu .btn{text-align:left}
+.tr{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}
+.who4{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.who4 button{border:2px solid var(--ink);background:var(--bg);border-radius:16px;padding:22px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;font:26px/1 "Do Hyeon",sans-serif;transition:transform .12s}
+.who4 button:hover{transform:translateY(-3px)}
+.who4 .chip{width:44px;height:44px}
+.who4 small{font:14px "Noto Sans KR",sans-serif;color:var(--mut)}
+
+/* bar */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:22px 0 14px}
 .bar p{margin:0;color:var(--mut);margin-right:auto}
 .bar b{color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:10px;overflow:hidden}
+.seg button{background:var(--bg);border:0;padding:8px 14px;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seglabel{font-size:14px;color:var(--mut);margin-right:6px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.legend button{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;min-height:36px;display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.legend button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+
 /* table */
-.pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;min-width:820px;padding-bottom:20px}
-.cell{position:relative;aspect-ratio:1/1.12;border:0;border-radius:8px;padding:4px 5px;text-align:left;color:#16171d;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .12s}
-.cell:hover{transform:translateY(-2px)}
-.cell .n{font-size:10px;opacity:.7;line-height:1}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;min-width:1100px;padding-bottom:24px}
+.cell{position:relative;aspect-ratio:1/1.12;border:1px solid #cfcfcf;border-radius:6px;padding:4px 5px;text-align:left;background:var(--bg);color:#111;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .12s,background .2s}
+.cell:hover{transform:translateY(-2px);border-color:#111}
+.cell .n{font-size:10px;color:#777;line-height:1}
 .cell .s{font:20px/1 "Do Hyeon",sans-serif}
-.cell .k{font-size:10px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cell.has{box-shadow:inset 0 0 0 3px #16171d}
-.cell .av{position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;object-fit:cover;border:2px solid #fff}
-.cell .dots{position:absolute;right:4px;bottom:4px;display:flex;gap:2px}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
-.cell.ph{background:var(--card)!important;color:var(--mut);align-items:center;justify-content:center;font-size:11px;cursor:default}
+.cell .k{font-size:12px;line-height:1.15;letter-spacing:-.04em;white-space:nowrap}
+.cell .k.l5{font-size:11px}.cell .k.l6{font-size:9.5px}
+.cell .wn{font-size:9px;color:#555;line-height:1}
+.cell.has{border:2px solid #111}
+.cell .av{position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;object-fit:cover;border:1px solid #111}
+.cell .cnt{position:absolute;right:4px;bottom:3px;font-size:10px;font-weight:700}
+.cell.dim{opacity:.25}
+.cell.ph{color:#888;align-items:center;justify-content:center;font-size:11px;cursor:default;background:var(--soft);border-style:dashed}
+.cell.ph:hover{transform:none;border-color:#cfcfcf}
 .gap{grid-column:1/-1;height:10px}
-.c-alk{background:#ff9a8b}.c-ae{background:#ffc078}.c-tr{background:#ffe08a}.c-po{background:#b5e48c}.c-md{background:#8ce0c9}.c-nm{background:#7cc6ff}.c-ha{background:#aab6ff}.c-ng{background:#d3adff}.c-la{background:#ffb8dc}.c-ac{background:#f7a8b8}
+
 /* cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;padding-bottom:40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
-.card .pic{aspect-ratio:1;display:grid;place-items:center;font:64px/1 "Do Hyeon",sans-serif;color:#16171d}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;padding-bottom:40px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;transition:border-color .15s}
+.card:hover{border-color:var(--ink)}
+.card .pic{aspect-ratio:1;display:grid;place-items:center;font:60px/1 "Do Hyeon",sans-serif;background:var(--soft);border-bottom:1px solid var(--line)}
 .card .pic img{width:100%;height:100%;object-fit:cover}
 .card .t{padding:10px 12px 12px}
 .card h3{font-size:22px}
 .card .sub{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.tag{font-size:12px;padding:1px 8px;border-radius:99px;background:var(--line);color:var(--ink)}
-.tag.priv{background:#343a40;color:#fff}
-.empty{padding:40px 16px;text-align:center;color:var(--mut);background:var(--card);border-radius:16px;margin-bottom:40px}
-input[type=search],input[type=text],select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
+.card .chip{width:12px;height:12px}
+.empty{padding:40px 16px;text-align:center;color:var(--mut);border:1px dashed #ccc;border-radius:14px;margin-bottom:40px}
+input[type=search],input[type=text],input[type=password],select,textarea{background:var(--bg);border:1px solid #cfcfcf;border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
 textarea{min-height:96px;resize:vertical}
 .filters{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:16px}
 .filters input{flex:1 1 220px}.filters select{flex:0 1 200px}
+
 /* overlay */
-.ov{position:fixed;inset:0;background:rgba(10,10,15,.55);display:flex;justify-content:center;align-items:flex-start;padding:24px 12px;overflow-y:auto;z-index:10}
-.ov[hidden]{display:none}
-.sheet{background:var(--bg);border-radius:20px;width:100%;max-width:960px;padding:24px;position:relative}
-.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);font-size:22px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;justify-content:center;align-items:flex-start;padding:24px 12px;overflow-y:auto;z-index:10}
+.sheet{background:var(--bg);border-radius:18px;width:100%;max-width:980px;padding:28px;position:relative}
+@media(max-width:600px){.sheet{padding:20px 16px}}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:22px}
 .hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-right:44px}
-.big{width:96px;height:104px;border-radius:14px;padding:8px;color:#16171d;display:flex;flex-direction:column;justify-content:space-between;flex:none}
+.big{width:96px;height:106px;border-radius:12px;padding:8px;border:2px solid #111;display:flex;flex-direction:column;justify-content:space-between;flex:none;background:var(--bg)}
 .big .s{font:42px/1 "Do Hyeon",sans-serif}.big .n,.big .k{font-size:13px;line-height:1}
 .hero h2{font-size:clamp(32px,5vw,48px)}
-.hero p{margin:4px 0 0;color:var(--mut)}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.note{background:#343a40;color:#fff;border-radius:12px;padding:10px 14px;margin:16px 0 0;font-size:15px}
-.wiki{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;margin-top:24px}
-@media(max-width:720px){.wiki{grid-template-columns:minmax(0,1fr)}.info{order:-1}}
-.info{border:1px solid var(--line);border-radius:16px;overflow:hidden;align-self:start}
-.info img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
-.info h3{background:var(--band);color:#fff;padding:8px 12px;font-size:20px}
-.info dl{margin:0;padding:6px 12px 10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:15px}
+.hero p{margin:4px 0 0;color:var(--mut);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.wiki{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;margin-top:26px}
+@media(max-width:760px){.wiki{grid-template-columns:minmax(0,1fr)}.info{order:-1}}
+.info{border:2px solid #111;border-radius:14px;overflow:hidden;align-self:start}
+.info img{width:100%;display:block;aspect-ratio:1;object-fit:cover;cursor:zoom-in;border-bottom:2px solid #111}
+.info h3{padding:10px 14px 0;font-size:24px}
+.info dl{margin:0;padding:8px 14px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;font-size:15px}
 .info dt{color:var(--mut)}.info dd{margin:0;overflow-wrap:anywhere}
-.sec{margin-bottom:22px}
-.sec h3{font-size:26px;border-bottom:2px solid var(--line);padding-bottom:6px;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.sec{margin-bottom:24px}
+.sec h3{font-size:24px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px}
 .sec p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
-.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in;display:block}
-.gal figure{margin:0;position:relative}
-.gal figcaption{position:absolute;left:6px;top:6px}
+.lookbox{background:var(--soft);border-radius:14px;padding:16px 18px;margin-bottom:24px}
+.lookbox h3{border:0;padding:0;margin-bottom:6px}
+.pill{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid #bbb;color:#555;background:var(--bg)}
+.pill.priv{background:#111;border-color:#111;color:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in;display:block;border:1px solid var(--line)}
+
 /* editor */
-.ed h2{font-size:34px;margin-bottom:16px}
+.ed h2{font-size:34px;margin-bottom:6px}
+.ed .lead{color:var(--mut);margin:0 0 18px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
-.fld{margin-bottom:14px}
-.fld label.l{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;margin-bottom:4px;font-size:15px}
-.tg{display:inline-flex;align-items:center;gap:6px;font-weight:400;font-size:14px;color:var(--mut);cursor:pointer;min-height:32px}
-.tg input{width:20px;height:20px;accent-color:var(--acc)}
-.master{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:18px}
-.master input{width:24px;height:24px;accent-color:var(--acc);flex:none}
-.master small{display:block;color:var(--mut)}
-.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:8px}
+.fld{margin-bottom:16px}
+.fld .l{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.fld .l label{font-weight:700;font-size:15px}
+.st{display:inline-flex;gap:4px}
+.st button{background:var(--bg);border:1px solid #cfcfcf;border-radius:99px;padding:3px 10px;font-size:13px;min-height:32px;color:#555}
+.st button[aria-pressed=true]{background:#111;border-color:#111;color:#fff}
+.fld.off textarea,.fld.off input{background:var(--soft);color:#999}
+.fld.lookf textarea{min-height:140px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
 .im{border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
 .im img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
-.im div{padding:6px 8px;display:flex;flex-direction:column;gap:2px}
-.im button{background:none;border:0;color:#e03131;text-align:left;padding:4px 0;min-height:32px}
-.drop{display:block;border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mut);cursor:pointer}
+.im div{padding:6px 8px;display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}
+.im label{display:inline-flex;gap:4px;align-items:center;min-height:32px;cursor:pointer}
+.im button{background:none;border:0;color:#b00020;padding:4px 0;min-height:32px}
+.drop{display:block;border:2px dashed #cfcfcf;border-radius:14px;padding:18px;text-align:center;color:var(--mut);cursor:pointer}
+.drop:hover{border-color:#111;color:#111}
 .drop input{display:none}
-.foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:18px;align-items:center}
-.foot .err{color:#e03131;margin-right:auto}
-.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:20;padding:16px}
-.zoom[hidden]{display:none}
-.zoom img{max-width:100%;max-height:90vh;border-radius:10px}
-.list h3{font-size:24px;margin:16px 0 8px}
-.ask{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-@media (prefers-reduced-motion:reduce){.cell{transition:none}}
-/* login */
-.login{max-width:420px;margin:48px auto;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:20px}
-.login h2{font-size:34px;margin-bottom:6px}
-.login p{color:var(--mut);margin:0 0 18px}
-.login .fld input{margin-top:4px}
-.login .btn{width:100%;margin-top:6px}
-.cell .who{position:absolute;left:0;right:0;bottom:0;height:5px}
-.cell .wn{font-size:9px;line-height:1;opacity:.75}
-.cell .dots{bottom:8px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-input[type=password]{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
-.legend button{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
-.legend button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.cell.dim{opacity:.25}
-
+.foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:20px;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+.foot .err{color:#b00020;margin-right:auto}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-items:center;z-index:20;padding:16px}
+.zoom img{max-width:100%;max-height:90vh;border-radius:8px}
+.list h3{font-size:24px;margin:20px 0 10px}
+@media (prefers-reduced-motion:reduce){.cell,.who4 button{transition:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>원소 캐릭터 <span>위키</span></h1>
+  <h1>원소 캐릭터 위키</h1>
   <nav id="nav" hidden>
     <a href="#table" data-v="table">주기율표</a>
     <a href="#chars" data-v="chars">모든 캐릭터</a>
-    <a href="#mine" data-v="mine">내 캐릭터</a>
+    <a href="#mine" data-v="mine" id="mineTab">내 캐릭터</a>
   </nav>
   <button class="me" id="meBtn" hidden></button>
 </div></header>
 <div id="status">불러오는 중…</div>
-<main class="wrap">
-  <section id="v-login" hidden>
-    <form class="login" id="loginForm">
-      <h2>로그인</h2>
-      <p>우리 넷만 쓰는 위키예요. 받은 이메일과 비밀번호로 들어오세요.</p>
-      <div class="fld"><label class="l" for="em">이메일</label><input type="text" id="em" autocomplete="username" inputmode="email"></div>
-      <div class="fld"><label class="l" for="pw">비밀번호</label><input type="password" id="pw" autocomplete="current-password"></div>
-      <p class="err" id="loginErr" style="color:#e03131;margin:0 0 8px"></p>
-      <button class="btn" id="loginBtn">들어가기</button>
+<main>
+  <section id="v-start" class="pick" hidden>
+    <h2>원소 캐릭터 위키</h2>
+    <form class="gate" id="gate">
+      <input type="password" id="pw" inputmode="numeric" autocomplete="current-password" placeholder="편집 비밀번호" aria-label="편집 비밀번호">
+      <button class="btn" id="gateBtn">편집 모드</button>
     </form>
+    <p class="gerr" id="gerr"></p>
+    <button class="btn ghost" id="viewBtn">보기 모드</button>
   </section>
+  <section id="v-pick" class="pick" hidden>
+    <h2>이름 선택</h2>
+    <div class="who4" id="who4"></div>
+  </section>
+  <div class="wrap">
   <section id="v-table" hidden>
-    <div class="bar"><p id="stat"></p><button class="btn" data-new>새 캐릭터 만들기</button></div>
-    <div class="legend" id="legend"></div>
+    <div class="bar"><p id="stat"></p>
+      <span><span class="seglabel">보기 모드</span><span class="seg" id="mode"><button data-mode="plain" aria-pressed="true">기본</button><button data-mode="owner" aria-pressed="false">담당자별</button></span></span>
+      <button class="btn" data-new>새 캐릭터</button></div>
+    <div class="legend" id="legend" hidden></div>
     <div class="scroll"><div class="pt" id="pt"></div></div>
   </section>
   <section id="v-chars" hidden>
-    <div class="bar"><p>친구들이 공개한 캐릭터와 내 캐릭터가 모두 여기 있어요.</p><button class="btn" data-new>새 캐릭터 만들기</button></div>
+    <div class="bar"><p id="allStat"></p><button class="btn" data-new>새 캐릭터</button></div>
     <div class="filters"><input type="search" id="q" placeholder="이름, 원소, 설명으로 찾기"><select id="who"><option value="">모든 작가</option></select></div>
     <div id="allList"></div>
   </section>
   <section id="v-mine" hidden>
-    <div class="bar"><p>내가 만든 캐릭터예요. <b>비공개</b> 표시가 있는 건 나만 볼 수 있어요.</p><button class="btn" data-new>새 캐릭터 만들기</button></div>
+    <div class="bar"><p id="mineStat"></p><button class="btn" data-new>새 캐릭터</button></div>
     <div id="mineList"></div>
   </section>
+  </div>
 </main>
 <div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="zoom" id="zoom" hidden><img alt=""></div>
 <script>
-// Supabase 프로젝트 정보. publishable 키는 웹페이지에 공개되어도 되는 키예요. secret 키는 절대 넣지 마세요.
 window.WIKI_CONFIG = {
   SUPABASE_URL: "https://ygrxzkjxiaaiozcyoier.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_FlnIpnt_manWubDtkGKp7A_lh2PgiYX"
@@ -196,156 +224,170 @@ const FIELDS=[
   {k:"intro",l:"한 줄 소개",t:"in"},
   {k:"age",l:"나이",t:"in",info:1},{k:"height",l:"키",t:"in",info:1},
   {k:"bday",l:"생일",t:"in",info:1},{k:"likes",l:"좋아하는 것",t:"in",info:1},
-  {k:"look",l:"외형",t:"ta"},{k:"personality",l:"성격",t:"ta"},
-  {k:"ability",l:"능력·특기",t:"ta"},{k:"story",l:"설정·스토리",t:"ta"},
-  {k:"relations",l:"관계",t:"ta"},{k:"trivia",l:"TMI·기타",t:"ta"}
+  {k:"look",l:"외형 설명",t:"ta",look:1,ph:"머리색, 눈색, 옷차림, 특징"},
+  {k:"personality",l:"성격",t:"ta"},{k:"ability",l:"능력·특기",t:"ta"},
+  {k:"story",l:"설정·스토리",t:"ta"},{k:"relations",l:"관계",t:"ta"},{k:"trivia",l:"TMI·기타",t:"ta"}
 ];
-const MEMBER_COLORS={"지민":"#ff4d6d","연우":"#1c7ed6","지원":"#2f9e44","재희":"#f08c00"};
-const EXTRA=["#7048e8","#0ca678","#e64980","#495057"];
+const STATES={tbd:"설정 미정",priv:"비공개 정보예요"};
+const MEMBER_COLORS={"지민":"var(--p1)","지원":"var(--p2)","연우":"var(--p3)","재희":"var(--p4)"};
+const EXTRA=["#eef8ea","#fdeede","#efefef"];
+const canEdit=z=>!!(S.edit&&S.me&&S.assign[z]===S.me);
+const MEMBER_ORDER=["지민","지원","연우","재희"];
 const BUCKET="images";
 
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const str=v=>typeof v=="string"?v.slice(0,20000):"";
 const zOf=v=>{const n=Math.round(Number(v));return n>=1&&n<=118?n:1};
-const okPath=p=>typeof p=="string"&&/^[0-9a-f-]{36}\/[\w.-]{1,120}$/.test(p);
+const okPath=p=>typeof p=="string"&&/^[\w.-]{1,160}$/.test(p);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 const cfg=window.WIKI_CONFIG||{};
-const S={sb:null,uid:null,profiles:{},assign:{},pub:[],mine:[],urls:{},view:"table",open:null,hl:""};
+const EDITOR_EMAIL="wiki-editor@example.com";
+const S={sb:null,edit:false,view:store.get("wiki.view")==="1",trash:[],me:store.get("wiki.me")||"",assign:{},chars:[],mode:store.get("wiki.mode")||"plain",hl:"",open:null};
 let E=null;
 
 function status(t){$("#status").textContent=t||""}
-
-/* ---------- people ---------- */
-function nick(uid){const p=S.profiles[uid];return (p&&str(p.nick).slice(0,30))||(uid===S.uid?"나":"친구")}
 function colorOf(name){if(MEMBER_COLORS[name])return MEMBER_COLORS[name];let h=0;for(const c of String(name))h=(h*31+c.charCodeAt(0))>>>0;return EXTRA[h%EXTRA.length]}
-function color(uid){return colorOf(nick(uid))}
-function members(){return [...new Set(Object.values(S.assign))]}
+function members(){const set=new Set(Object.values(S.assign));return [...MEMBER_ORDER.filter(m=>set.has(m)),...[...set].filter(m=>!MEMBER_ORDER.includes(m))]}
+const imgUrl=p=>okPath(p)?`${cfg.SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${encodeURIComponent(p)}`:"";
 
-/* ---------- characters ---------- */
-function normPub(d){
-  const f={},src=d.fields&&typeof d.fields=="object"?d.fields:{};for(const x of FIELDS)f[x.k]=str(src[x.k]);
-  const imgs=Array.isArray(d.images)?d.images.filter(i=>i&&okPath(i.path)).map(i=>({path:i.path,pub:true})):[];
-  const pub={};for(const x of FIELDS)pub[x.k]=true;
-  return{id:d.id,uid:d.owner,mine:false,z:zOf(d.z),name:str(d.name).slice(0,60)||"이름 없음",f,pub,imgs,cover:okPath(d.cover)?d.cover:null,memo:"",isPublic:true};
+function norm(d){
+  const f={},st={},src=d.fields&&typeof d.fields=="object"?d.fields:{},ss=d.states&&typeof d.states=="object"?d.states:{};
+  for(const x of FIELDS){f[x.k]=str(src[x.k]);if(STATES[ss[x.k]])st[x.k]=ss[x.k]}
+  const imgs=Array.isArray(d.images)?d.images.filter(okPath):[];
+  return{deleted:!!d.deleted_at,id:d.id,owner:str(d.owner).slice(0,20),z:zOf(d.z),name:el(zOf(d.z))[1],f,st,imgs,cover:okPath(d.cover)&&imgs.includes(d.cover)?d.cover:(imgs[0]||null)};
 }
-function normMine(d){
-  const f={},src=d.fields&&typeof d.fields=="object"?d.fields:{};for(const x of FIELDS)f[x.k]=str(src[x.k]);
-  const pub={},fp=d.field_public||{};for(const x of FIELDS)pub[x.k]=fp[x.k]!==false;
-  const imgs=Array.isArray(d.images)?d.images.filter(i=>i&&okPath(i.path)).map(i=>({path:i.path,pub:!!i.public})):[];
-  return{id:d.id,uid:S.uid,mine:true,z:zOf(d.z),name:str(d.name).slice(0,60)||"이름 없음",f,pub,imgs,cover:okPath(d.cover)?d.cover:null,memo:str(d.memo),isPublic:!!d.is_public,created_at:d.created_at};
-}
-function allChars(){
-  return [...S.pub.filter(c=>c.uid!==S.uid),...S.mine].sort((a,b)=>a.z-b.z||a.name.localeCompare(b.name));
-}
-function coverOf(c){const im=c.imgs.find(i=>i.path===c.cover)||c.imgs[0];return im?im.path:null}
-const url=p=>S.urls[p]||"";
+const sorted=()=>S.chars.slice().sort((a,b)=>a.z-b.z||a.name.localeCompare(b.name));
 
-/* ---------- loading ---------- */
-async function signUrls(paths){
-  paths=[...new Set(paths)].filter(p=>p&&!S.urls[p]);if(!paths.length)return;
-  const {data,error}=await S.sb.storage.from(BUCKET).createSignedUrls(paths,60*60*6);
-  if(error)return;
-  for(const r of data||[])if(r.signedUrl&&!r.error)S.urls[r.path]=r.signedUrl;
-}
 async function loadAll(){
-  const sb=S.sb;
-  const [p,a,pc,mc]=await Promise.all([
-    sb.from("profiles").select("id,nick"),
-    sb.from("assignments").select("z,member"),
-    sb.from("public_characters").select("*"),
-    sb.from("characters").select("*").eq("owner",S.uid)
-  ]);
-  const err=[p,a,pc,mc].find(r=>r.error);
-  if(err){status("데이터를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.");console.error(err.error);return}
-  S.profiles=Object.fromEntries(p.data.map(r=>[r.id,r]));
+  const [a,c]=await Promise.all([S.sb.from("assignments").select("z,member"),S.sb.from("characters").select("*")]);
+  if(a.error||c.error){status("데이터를 불러오지 못했어요.");console.error(a.error||c.error);return false}
   S.assign=Object.fromEntries(a.data.map(r=>[r.z,str(r.member)]));
-  S.pub=pc.data.map(normPub);S.mine=mc.data.map(normMine);
-  await signUrls(allChars().flatMap(c=>c.imgs.map(i=>i.path)));
-  status("");render();
+  const all=c.data.map(norm);S.chars=all.filter(x=>!x.deleted);S.trash=all.filter(x=>x.deleted);S.raw=c.data;
+  status("");return true;
+}
+
+/* ---------- pick ---------- */
+function drawPick(){
+  const cnt={};for(const z in S.assign)cnt[S.assign[z]]=(cnt[S.assign[z]]||0)+1;
+  $("#who4").innerHTML=members().map(m=>`<button data-me="${esc(m)}"><span class="chip" style="background:${colorOf(m)}"></span>${esc(m)}<small>원소 ${cnt[m]}개</small></button>`).join("");
+}
+function meLabel(){const b=$("#meBtn");b.innerHTML=S.edit?`<span class="chip" style="background:${colorOf(S.me)}"></span>${esc(S.me)} · 편집`:`보기 모드`}
+function openMenu(){
+  S.open=null;
+  show(`<div class="ed"><h2>${S.edit?esc(S.me):"보기 모드"}</h2><div class="menu" style="margin-top:18px">${S.edit?`<button class="btn ghost" id="mName">이름 바꾸기</button><button class="btn ghost" id="mTrash">휴지통 (${S.trash.length})</button><button class="btn ghost" id="mBackup">백업 파일 받기</button>`:""}<button class="btn ghost" id="mOut">처음 화면으로</button></div></div>`);
+}
+function openTrash(){
+  S.open=null;
+  const rows=S.trash.slice().sort((a,b)=>a.z-b.z).map(c=>`<div class="tr"><span>${c.z} ${esc(el(c.z)[1])} · <b>${esc(c.name)}</b> · ${esc(c.owner)}</span>${canEdit(c.z)?`<button class="btn ghost" data-restore="${esc(c.id)}">되살리기</button>`:""}</div>`).join("");
+  show(`<div class="ed"><h2>휴지통</h2>${rows||'<p style="color:var(--mut)">비어 있음</p>'}</div>`);
+}
+async function restore(id){
+  const {error}=await S.sb.from("characters").update({deleted_at:null}).eq("id",id);
+  if(error){status("되살리지 못했어요.");return}
+  await loadAll();render();openTrash();
+}
+async function backup(){
+  const h=await S.sb.from("character_history").select("*").order("hid");
+  const d=new Date(),day=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const data={saved_at:d.toISOString(),characters:S.raw,assignments:S.assign,history:h.data||[],image_base:`${cfg.SUPABASE_URL}/storage/v1/object/public/${BUCKET}/`};
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));
+  a.download=`element-wiki-backup-${day}.json`;document.body.appendChild(a);a.click();a.remove();
 }
 
 /* ---------- table ---------- */
+function fitNames(){for(const k of document.querySelectorAll("#pt .k")){k.style.fontSize="";const w=k.clientWidth,s=k.scrollWidth;if(w&&s>w)k.style.fontSize=Math.max(7,parseFloat(getComputedStyle(k).fontSize)*w/s-.2)+"px"}}
+addEventListener("resize",()=>{clearTimeout(fitNames.t);fitNames.t=setTimeout(fitNames,120)});
 function drawTable(){
-  const by={};for(const c of allChars())(by[c.z]=by[c.z]||[]).push(c);
-  const cells=[];
+  const by={};for(const c of S.chars)(by[c.z]=by[c.z]||[]).push(c);
+  const owner=S.mode==="owner",cells=[];
   for(let z=1;z<=118;z++){
     const[r,col]=pos(z),[s,k]=el(z),cs=by[z]||[],m=S.assign[z]||"";
-    const cov=cs.map(coverOf).find(p=>p&&url(p));
-    cells.push(`<button class="cell c-${cat(z)}${cs.length?" has":""}${S.hl&&m!==S.hl?" dim":""}" data-z="${z}" style="grid-row:${r>7?r+1:r};grid-column:${col}" aria-label="${z}번 ${esc(k)}${m?", 담당 "+esc(m):""}${cs.length?", 캐릭터 "+cs.length+"명":""}"><span class="n">${z}</span><span class="s">${s}</span><span class="k">${k}</span>${m?`<span class="wn">${esc(m)}</span>`:""}${cov?`<img class="av" src="${esc(url(cov))}" alt="">`:""}${m?`<span class="who" style="background:${colorOf(m)}"></span>`:""}</button>`);
+    const cov=cs.map(c=>c.cover).find(Boolean);
+    const bg=m&&(owner||m===S.me)?` background:${colorOf(m)};`:"";
+    cells.push(`<button class="cell${cs.length?" has":""}${owner&&S.hl&&m!==S.hl?" dim":""}" data-z="${z}" style="grid-row:${r>7?r+1:r};grid-column:${col};${bg}" aria-label="${z}번 ${esc(k)}${m?", 담당 "+esc(m):""}${cs.length?", 캐릭터 "+cs.length+"명":""}"><span class="n">${z}</span><span class="s">${s}</span><span class="k${k.length>5?" l6":k.length>4?" l5":""}">${k}</span>${owner&&m?`<span class="wn">${esc(m)}</span>`:""}${cov?`<img class="av" src="${esc(imgUrl(cov))}" alt="" loading="lazy">`:""}${cs.length>1?`<span class="cnt">${cs.length}</span>`:""}</button>`);
   }
   cells.push(`<div class="cell ph" style="grid-row:6;grid-column:3">57–71</div><div class="cell ph" style="grid-row:7;grid-column:3">89–103</div><div class="gap" style="grid-row:8"></div>`);
-  $("#pt").innerHTML=cells.join("");
-  const cnt={};for(const z in S.assign)cnt[S.assign[z]]=(cnt[S.assign[z]]||0)+1;
-  $("#legend").innerHTML=members().map(m=>`<button data-hl="${esc(m)}" aria-pressed="${S.hl===m}"><i class="dot" style="background:${colorOf(m)}"></i>${esc(m)} ${cnt[m]}개</button>`).join("");
-  const all=allChars(),n=new Set(all.map(c=>c.z)).size;
-  $("#stat").innerHTML=all.length?`지금까지 문서가 있는 캐릭터 <b>${all.length}</b>명, 원소 <b>${n}</b>개예요. 원소를 눌러 보세요.`:"아직 문서가 없어요. 원소를 눌러 첫 캐릭터 문서를 만들어 보세요.";
+  $("#pt").innerHTML=cells.join("");fitNames();
+  document.querySelectorAll("#mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===S.mode));
+  const lg=$("#legend");lg.hidden=!owner;
+  if(owner){const cnt={};for(const z in S.assign)cnt[S.assign[z]]=(cnt[S.assign[z]]||0)+1;
+    lg.innerHTML=members().map(m=>`<button data-hl="${esc(m)}" aria-pressed="${S.hl===m}"><span class="chip" style="background:${colorOf(m)}"></span>${esc(m)} · ${cnt[m]}개</button>`).join("")}
+  const n=new Set(S.chars.map(c=>c.z)).size;$("#allStat").textContent=`캐릭터 문서 ${S.chars.length}개`;
+  $("#stat").innerHTML=S.chars.length?`캐릭터 문서 <b>${S.chars.length}</b>개 · 원소 <b>${n}</b>/118`:"캐릭터 문서 0개";
 }
 
 /* ---------- lists ---------- */
 function card(c){
-  const [s,k]=el(c.z),cov=coverOf(c);
-  return `<button class="card" data-open="${esc(c.id)}"><div class="pic c-${cat(c.z)}">${cov&&url(cov)?`<img src="${esc(url(cov))}" alt="" loading="lazy">`:esc(s)}</div><div class="t"><h3>${esc(c.name)}</h3><div class="sub"><span>${c.z} ${esc(s)} ${esc(k)}</span>${c.mine&&!c.isPublic?'<span class="tag priv">비공개</span>':""}</div><div class="sub"><i class="dot" style="background:${color(c.uid)}"></i>${esc(nick(c.uid))}</div></div></button>`;
+  const [s,k]=el(c.z);
+  return `<button class="card" data-open="${esc(c.id)}"><div class="pic">${c.cover?`<img src="${esc(imgUrl(c.cover))}" alt="" loading="lazy">`:esc(s)}</div><div class="t"><h3>${esc(c.name)}</h3><div class="sub">${c.z} ${esc(s)}</div><div class="sub"><span class="chip" style="background:${colorOf(c.owner)}"></span>${esc(c.owner)}</div></div></button>`;
 }
 function drawLists(){
   const q=$("#q").value.trim().toLowerCase(),who=$("#who").value;
-  const all=allChars().filter(c=>(!who||c.uid===who)&&(!q||[c.name,...el(c.z),String(c.z),...Object.values(c.f)].join(" ").toLowerCase().includes(q)));
-  $("#allList").innerHTML=all.length?`<div class="grid">${all.map(card).join("")}</div>`:`<div class="empty">${q||who?"찾는 캐릭터가 없어요.":"아직 공개된 캐릭터가 없어요."}</div>`;
-  const mine=S.mine.slice().sort((a,b)=>a.z-b.z);
-  $("#mineList").innerHTML=mine.length?`<div class="grid">${mine.map(card).join("")}</div>`:`<div class="empty">아직 만든 캐릭터가 없어요. 위의 버튼으로 시작해 보세요.</div>`;
-  const sel=$("#who"),cur=sel.value,ids=[...new Set([S.uid,...Object.keys(S.profiles)])].filter(Boolean);
-  const opts=`<option value="">모든 작가</option>`+ids.map(u=>`<option value="${esc(u)}">${esc(nick(u))}${u===S.uid?" (나)":""}</option>`).join("");
-  if(sel.dataset.o!==opts){sel.innerHTML=opts;sel.dataset.o=opts;sel.value=ids.includes(cur)?cur:""}
+  const all=sorted().filter(c=>(!who||c.owner===who)&&(!q||[c.name,...el(c.z),String(c.z),c.owner,...Object.values(c.f)].join(" ").toLowerCase().includes(q)));
+  $("#allList").innerHTML=all.length?`<div class="grid">${all.map(card).join("")}</div>`:`<div class="empty">${q||who?"검색 결과 없음":"문서 없음"}</div>`;
+  const mine=sorted().filter(c=>c.owner===S.me);
+  const myEls=Object.keys(S.assign).filter(z=>S.assign[z]===S.me).length;
+  $("#mineStat").innerHTML=`<b>${esc(S.me)}</b> · 담당 원소 ${myEls}개 · 문서 ${new Set(mine.map(c=>c.z)).size}개`;
+  $("#mineList").innerHTML=mine.length?`<div class="grid">${mine.map(card).join("")}</div>`:`<div class="empty">문서 없음</div>`;
+  const sel=$("#who"),cur=sel.value,ms=members();
+  const opts=`<option value="">모든 작가</option>`+ms.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join("");
+  if(sel.dataset.o!==opts){sel.innerHTML=opts;sel.dataset.o=opts;sel.value=ms.includes(cur)?cur:""}
 }
 function render(){drawTable();drawLists();meLabel();if(S.open&&!E)reopen()}
 
 /* ---------- overlay ---------- */
-function show(html){$("#sheet").innerHTML=`<button class="x" data-close aria-label="닫기">×</button>`+html;$("#ov").hidden=false;document.body.style.overflow="hidden"}
+function show(html){$("#sheet").innerHTML=`<button class="x" data-close aria-label="닫기">×</button>`+html;$("#ov").hidden=false;document.body.style.overflow="hidden";$("#ov").scrollTop=0}
 function closeOv(){$("#ov").hidden=true;S.open=null;E=null;document.body.style.overflow=""}
 function reopen(){if(S.open.t==="z")openZ(S.open.z);else if(S.open.t==="c")openChar(S.open.id)}
-function bigTile(z){const[s,k]=el(z);return `<div class="big c-${cat(z)}"><span class="n">${z}</span><span class="s">${esc(s)}</span><span class="k">${esc(k)}</span></div>`}
+function bigTile(z){const[s,k]=el(z),m=S.assign[z];return `<div class="big"${m?` style="background:${colorOf(m)}"`:""}><span class="n">${z}</span><span class="s">${esc(s)}</span><span class="k">${esc(k)}</span></div>`}
 function openZ(z){
-  S.open={t:"z",z};const[s,k]=el(z),cs=allChars().filter(c=>c.z===z),m=S.assign[z];
-  show(`<div class="hero">${bigTile(z)}<div><h2>${esc(k)} <small style="font-size:.55em;color:var(--mut)">${esc(s)}</small></h2><p>${z}번 원소 · ${CATN[cat(z)]}</p>${m?`<p><i class="dot" style="background:${colorOf(m)}"></i> 담당 ${esc(m)}</p>`:""}</div></div>
-  <div class="list"><h3>${cs.length?`이 원소의 캐릭터 ${cs.length}명`:"아직 이 원소의 캐릭터 문서가 없어요"}</h3>${cs.length?`<div class="grid">${cs.map(card).join("")}</div>`:""}</div>
-  <div class="acts"><button class="btn" data-new="${z}">${esc(k)} 캐릭터 문서 만들기</button></div>`);
+  S.open={t:"z",z};const[s,k]=el(z),cs=sorted().filter(c=>c.z===z),m=S.assign[z];
+  show(`<div class="hero">${bigTile(z)}<div><h2>${esc(k)} <span style="font-size:.55em;color:var(--mut)">${esc(s)}</span></h2><p>${z}번 원소 · ${CATN[cat(z)]}</p>${m?`<p><span class="chip" style="background:${colorOf(m)};width:14px;height:14px"></span>담당 ${esc(m)}</p>`:""}</div></div>
+  <div class="list"><h3>${cs.length?`이 원소의 캐릭터 ${cs.length}명`:"캐릭터 문서 없음"}</h3>${cs.length?`<div class="grid">${cs.map(card).join("")}</div>`:""}</div>
+  ${canEdit(z)?`<div class="acts"><button class="btn" data-new="${z}">${esc(k)} 캐릭터 문서 만들기</button></div>`:""}`);
 }
-function findChar(id){return S.mine.find(c=>c.id===id)||S.pub.find(c=>c.id===id)||null}
+const shown=(c,k)=>c.st[k]?`<span class="pill${c.st[k]==="priv"?" priv":""}">${STATES[c.st[k]]}</span>`:esc(c.f[k]);
+const has=(c,k)=>!!(c.st[k]||c.f[k]);
 function openChar(id){
-  const c=findChar(id);if(!c){closeOv();return}
-  S.open={t:"c",id};const[s,k]=el(c.z),cov=coverOf(c);
-  const priv=x=>c.mine&&(!c.isPublic||!c.pub[x])?' <span class="tag priv">비공개</span>':"";
-  const info=FIELDS.filter(x=>x.info&&c.f[x.k]).map(x=>`<dt>${x.l}</dt><dd>${esc(c.f[x.k])}${priv(x.k)}</dd>`).join("");
-  const secs=FIELDS.filter(x=>x.t==="ta"&&c.f[x.k]).map(x=>`<div class="sec"><h3>${x.l}${priv(x.k)}</h3><p>${esc(c.f[x.k])}</p></div>`).join("");
-  const gal=c.imgs.length?`<div class="sec"><h3>사진</h3><div class="gal">${c.imgs.filter(i=>url(i.path)).map(i=>`<figure><img src="${esc(url(i.path))}" data-zoom alt="${esc(c.name)} 사진" loading="lazy">${c.mine&&(!i.pub||!c.isPublic)?'<figcaption><span class="tag priv">비공개</span></figcaption>':""}</figure>`).join("")}</div></div>`:"";
-  show(`<div class="hero">${bigTile(c.z)}<div><h2>${esc(c.name)}</h2><p>${c.f.intro?esc(c.f.intro)+priv("intro"):""}</p><p><i class="dot" style="background:${color(c.uid)}"></i> ${esc(nick(c.uid))} 작성</p></div></div>
-  ${c.mine?`${c.isPublic?"":'<p class="note">이 캐릭터는 비공개예요. 나만 볼 수 있어요.</p>'}<div class="acts"><button class="btn" data-edit="${esc(c.id)}">편집</button></div>`:""}
-  <div class="wiki"><div>${secs||'<p style="color:var(--mut)">아직 작성된 내용이 없어요.</p>'}${gal}${c.mine&&c.memo?`<div class="sec"><h3>작가 메모 <span class="tag priv">나만 보기</span></h3><p>${esc(c.memo)}</p></div>`:""}</div>
-  <aside class="info">${cov&&url(cov)?`<img src="${esc(url(cov))}" alt="${esc(c.name)} 대표 사진" data-zoom>`:""}<h3>${esc(c.name)}</h3><dl><dt>원소</dt><dd>${c.z} ${esc(s)} ${esc(k)}</dd><dt>분류</dt><dd>${CATN[cat(c.z)]}</dd>${S.assign[c.z]?`<dt>담당</dt><dd>${esc(S.assign[c.z])}</dd>`:""}${info}</dl></aside></div>`);
+  const c=S.chars.find(x=>x.id===id);if(!c){closeOv();return}
+  S.open={t:"c",id};const[s,k]=el(c.z);
+  const info=FIELDS.filter(x=>x.info&&has(c,x.k)).map(x=>`<dt>${x.l}</dt><dd>${shown(c,x.k)}</dd>`).join("");
+  const look=has(c,"look")?`<div class="lookbox"><h3>외형</h3>${c.st.look?shown(c,"look"):`<p style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(c.f.look)}</p>`}</div>`:"";
+  const secs=FIELDS.filter(x=>x.t==="ta"&&!x.look&&has(c,x.k)).map(x=>`<div class="sec"><h3>${x.l}</h3>${c.st[x.k]?shown(c,x.k):`<p>${esc(c.f[x.k])}</p>`}</div>`).join("");
+  const gal=c.imgs.length>1?`<div class="sec"><h3>사진</h3><div class="gal">${c.imgs.map(p=>`<img src="${esc(imgUrl(p))}" data-zoom alt="${esc(c.name)} 사진" loading="lazy">`).join("")}</div></div>`:"";
+  const mine=canEdit(c.z);
+  show(`<div class="hero">${bigTile(c.z)}<div><h2>${esc(c.name)}</h2>${has(c,"intro")?`<p>${shown(c,"intro")}</p>`:""}<p><span class="chip" style="background:${colorOf(c.owner)};width:14px;height:14px"></span>${esc(c.owner)} 작성</p></div></div>
+  ${mine?`<div class="acts"><button class="btn" data-edit="${esc(c.id)}">편집</button></div>`:""}
+  <div class="wiki"><div>${look}${secs}${!look&&!secs?'<p style="color:var(--mut)">내용 없음</p>':""}${gal}</div>
+  <aside class="info">${c.cover?`<img src="${esc(imgUrl(c.cover))}" alt="${esc(c.name)} 대표 사진" data-zoom>`:""}<h3>${esc(c.name)}</h3><dl><dt>원소</dt><dd>${c.z} ${esc(s)} ${esc(k)}</dd><dt>분류</dt><dd>${CATN[cat(c.z)]}</dd><dt>작가</dt><dd>${esc(c.owner)}</dd>${info}</dl></aside></div>`);
 }
 
 /* ---------- editor ---------- */
 function openEditor(id,z){
   S.open=null;
-  const base=id?S.mine.find(c=>c.id===id):null;
-  E=base?JSON.parse(JSON.stringify(base)):{id:null,z:z||1,name:"",f:{},pub:{},imgs:[],cover:null,memo:"",isPublic:false};
-  E.orig=(base?base.imgs:[]).map(i=>i.path);E.uploading=0;
-  FIELDS.forEach(x=>{if(E.pub[x.k]===undefined)E.pub[x.k]=true});
-  const opts=ELS.map(([s,k],i)=>`<option value="${i+1}"${i+1===E.z?" selected":""}>${i+1} ${s} ${k}${S.assign[i+1]?" · "+esc(S.assign[i+1]):""}</option>`).join("");
-  const fld=x=>`<div class="fld"><label class="l" for="f-${x.k}"><span>${x.l}</span><span class="tg"><input type="checkbox" data-pub="${x.k}"${E.pub[x.k]?" checked":""}>공개</span></label>${x.t==="ta"?`<textarea id="f-${x.k}" data-f="${x.k}">${esc(E.f[x.k]||"")}</textarea>`:`<input type="text" id="f-${x.k}" data-f="${x.k}" value="${esc(E.f[x.k]||"")}">`}</div>`;
+  const base=id?S.chars.find(c=>c.id===id):null;
+  if(!z){z=+Object.keys(S.assign).find(k=>S.assign[k]===S.me&&!S.chars.some(c=>c.z===+k))||+Object.keys(S.assign).find(k=>S.assign[k]===S.me)||0}
+  if(!canEdit(base?base.z:z))return;
+  E=base?JSON.parse(JSON.stringify(base)):{id:null,z,name:"",f:{},st:{},imgs:[],cover:null};
+  E.orig=base?base.imgs.slice():[];E.uploading=0;
+  const opts=ELS.map(([s,k],i)=>!canEdit(i+1)?"":`<option value="${i+1}"${i+1===E.z?" selected":""}>${i+1} ${s} ${k}${S.assign[i+1]?" · "+esc(S.assign[i+1]):""}</option>`).join("");
+  const stBtns=x=>`<span class="st">${Object.entries(STATES).map(([v,l])=>`<button type="button" data-st="${x.k}" data-v="${v}" aria-pressed="${E.st[x.k]===v}">${l}</button>`).join("")}</span>`;
+  const fld=x=>`<div class="fld${E.st[x.k]?" off":""}${x.look?" lookf":""}" id="w-${x.k}"><div class="l"><label for="f-${x.k}">${x.l}</label>${stBtns(x)}</div>${x.t==="ta"?`<textarea id="f-${x.k}" data-f="${x.k}"${x.ph?` placeholder="${esc(x.ph)}"`:""}${E.st[x.k]?" disabled":""}>${esc(E.f[x.k]||"")}</textarea>`:`<input type="text" id="f-${x.k}" data-f="${x.k}" value="${esc(E.f[x.k]||"")}"${E.st[x.k]?" disabled":""}>`}</div>`;
   const infos=FIELDS.filter(x=>x.info),rest=FIELDS.filter(x=>!x.info);
   show(`<div class="ed"><h2>${id?"캐릭터 편집":"새 캐릭터"}</h2>
-  <label class="master"><input type="checkbox" id="isPub"${E.isPublic?" checked":""}><span><b>친구들에게 공개</b><small>끄면 이 캐릭터 전체가 나만 보여요. 켜도 아래에서 ‘공개’를 끈 항목과 사진은 숨겨져요.</small></span></label>
-  <div class="row"><div class="fld"><label class="l" for="f-z">원소</label><select id="f-z">${opts}</select></div><div class="fld"><label class="l" for="f-name">캐릭터 이름</label><input type="text" id="f-name" value="${esc(E.name)}" maxlength="60"></div></div>
-  ${fld(rest[0])}<div class="row">${infos.map(fld).join("")}</div>${rest.slice(1).map(fld).join("")}
-  <div class="fld"><label class="l">사진</label><label class="drop"><input type="file" id="upl" accept="image/jpeg,image/png,image/webp,image/gif" multiple>사진을 고르거나 여기로 끌어다 놓기</label><div class="imgs" id="imgs"></div></div>
-  <div class="fld"><label class="l" for="f-memo"><span>작가 메모</span><span class="tg">항상 나만 보기</span></label><textarea id="f-memo">${esc(E.memo)}</textarea></div>
-  <div class="foot"><span class="err" id="err"></span>${id?`<span class="ask" id="delWrap"><button class="btn danger" id="del">삭제</button></span>`:""}<button class="btn ghost" data-close>취소</button><button class="btn" id="save">저장</button></div></div>`);
+  <div class="fld"><div class="l"><label for="f-z">원소</label></div><select id="f-z">${opts}</select></div>
+  ${fld(rest[0])}<div class="row">${infos.map(fld).join("")}</div>
+  <div class="fld"><div class="l"><label>사진</label></div><label class="drop"><input type="file" id="upl" accept="image/jpeg,image/png,image/webp,image/gif" multiple>+ 사진 추가</label><div class="imgs" id="imgs"></div></div>
+  ${rest.slice(1).map(fld).join("")}
+  <div class="foot"><span class="err" id="err"></span>${id?`<span id="delWrap"><button class="btn danger" id="del">삭제</button></span>`:""}<button class="btn ghost" data-close>취소</button><button class="btn" id="save">저장</button></div></div>`);
   drawImgs();
 }
 function drawImgs(){
   const box=$("#imgs");if(!box||!E)return;
-  box.innerHTML=E.imgs.map((i,n)=>`<div class="im"><img src="${esc(url(i.path))}" alt=""><div><span class="tg"><input type="checkbox" data-ipub="${n}"${i.pub?" checked":""}>공개</span><span class="tg"><input type="radio" name="cov" data-cov="${n}"${(E.cover||E.imgs[0]?.path)===i.path?" checked":""}>대표 사진</span><button data-irm="${n}">빼기</button></div></div>`).join("")+(E.uploading?`<div class="im" style="display:grid;place-items:center;padding:20px">올리는 중… ${E.uploading}장</div>`:"");
+  const cov=E.imgs.includes(E.cover)?E.cover:E.imgs[0];
+  box.innerHTML=E.imgs.map((p,n)=>`<div class="im"><img src="${esc(imgUrl(p))}" alt=""><div><label><input type="radio" name="cov" data-cov="${n}"${cov===p?" checked":""}>대표</label><button type="button" data-irm="${n}">빼기</button></div></div>`).join("")+(E.uploading?`<div class="im" style="display:grid;place-items:center;padding:20px">올리는 중… ${E.uploading}장</div>`:"");
 }
 async function shrink(file){
   try{
@@ -361,74 +403,55 @@ async function shrink(file){
 }
 const EXT={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif"};
 async function upload(files){
-  files=[...files].filter(f=>EXT[f.type]);if(!files.length){$("#err").textContent="JPG, PNG, WEBP, GIF 사진만 올릴 수 있어요.";return}
+  files=[...files].filter(f=>EXT[f.type]);if(!files.length){$("#err").textContent="JPG, PNG, WEBP, GIF만 올릴 수 있어요.";return}
   const ed=E;ed.uploading+=files.length;drawImgs();$("#err").textContent="";
   for(const f of files){
     try{
-      const b=await shrink(f),type=b.type||f.type,path=`${S.uid}/${crypto.randomUUID()}.${EXT[type]||"jpg"}`;
+      const b=await shrink(f),type=b.type||f.type,path=`${crypto.randomUUID()}.${EXT[type]||"jpg"}`;
       if(b.size>10*1024*1024)throw new Error("10MB보다 큰 사진은 올릴 수 없어요.");
       const {error}=await S.sb.storage.from(BUCKET).upload(path,b,{contentType:type});
       if(error)throw error;
-      await signUrls([path]);ed.imgs.push({path,pub:true});
+      ed.imgs.push(path);
     }catch(e){$("#err").textContent="사진을 올리지 못했어요: "+(e&&e.message||"알 수 없는 오류")}
     ed.uploading--;if(E===ed)drawImgs();
   }
 }
 function readForm(){
-  E.z=zOf($("#f-z").value);E.name=$("#f-name").value.trim().slice(0,60);E.memo=$("#f-memo").value;E.isPublic=$("#isPub").checked;
+  E.z=zOf($("#f-z").value);E.name=el(E.z)[1];
   document.querySelectorAll("[data-f]").forEach(i=>E.f[i.dataset.f]=i.value.trim());
-  document.querySelectorAll("[data-pub]").forEach(i=>E.pub[i.dataset.pub]=i.checked);
 }
 async function save(){
   readForm();
-  if(!E.name){$("#err").textContent="캐릭터 이름을 적어 주세요.";return}
-  if(E.uploading){$("#err").textContent="사진이 다 올라갈 때까지 기다려 주세요.";return}
+  if(!canEdit(E.z)){$("#err").textContent="담당 원소만 편집할 수 있어요.";return}
+  if(E.uploading){$("#err").textContent="사진을 올리는 중이에요.";return}
   const b=$("#save");b.disabled=true;b.textContent="저장 중…";$("#err").textContent="";
-  const f={};FIELDS.forEach(x=>{if(E.f[x.k])f[x.k]=E.f[x.k]});
-  const cover=E.imgs.some(i=>i.path===E.cover)?E.cover:(E.imgs[0]?.path||null);
-  const row={z:E.z,name:E.name,is_public:E.isPublic,fields:f,field_public:E.pub,images:E.imgs.map(i=>({path:i.path,public:!!i.pub})),cover,memo:E.memo,updated_at:new Date().toISOString()};
+  const f={},st={};FIELDS.forEach(x=>{if(E.st[x.k])st[x.k]=E.st[x.k];else if(E.f[x.k])f[x.k]=E.f[x.k]});
+  const cover=E.imgs.includes(E.cover)?E.cover:(E.imgs[0]||null);
+  const row={owner:E.id?E.owner:S.me,z:E.z,name:E.name,fields:f,states:st,images:E.imgs,cover,updated_at:new Date().toISOString()};
   const q=E.id?S.sb.from("characters").update(row).eq("id",E.id).select("id").single():S.sb.from("characters").insert(row).select("id").single();
   const {data,error}=await q;
-  if(error){b.disabled=false;b.textContent="저장";$("#err").textContent="저장하지 못했어요. 다시 눌러 주세요.";console.error(error);return}
-  const gone=E.orig.filter(p=>!E.imgs.some(i=>i.path===p));
-  if(gone.length)await S.sb.storage.from(BUCKET).remove(gone);
-  E=null;await loadAll();openChar(data.id);
+  if(error){b.disabled=false;b.textContent="저장";$("#err").textContent="저장하지 못했어요.";console.error(error);return}
+  E=null;await loadAll();render();openChar(data.id);
 }
 async function del(id){
-  const c=S.mine.find(x=>x.id===id);
-  const {error}=await S.sb.from("characters").delete().eq("id",id);
+  const {error}=await S.sb.from("characters").update({deleted_at:new Date().toISOString()}).eq("id",id);
   if(error){$("#err").textContent="삭제하지 못했어요.";return}
-  if(c&&c.imgs.length)await S.sb.storage.from(BUCKET).remove(c.imgs.map(i=>i.path));
-  closeOv();loadAll();
-}
-
-/* ---------- me ---------- */
-function meLabel(){const b=$("#meBtn");b.hidden=!S.uid;b.textContent="나: "+nick(S.uid)}
-function openMe(){
-  S.open=null;const cur=str(S.profiles[S.uid]?.nick);
-  const chips=members().map(m=>`<button class="btn ghost" data-pick="${esc(m)}">${esc(m)}</button>`).join(" ");
-  show(`<div class="ed"><h2>내 정보</h2>
-  <div class="fld"><label class="l" for="nk">닉네임 (작가 이름으로 보여요)</label><input type="text" id="nk" maxlength="30" value="${esc(cur)}"></div>
-  <div class="acts" style="margin:0 0 18px">${chips}</div>
-  <div class="fld"><label class="l" for="npw">새 비밀번호 (바꿀 때만)</label><input type="password" id="npw" autocomplete="new-password" placeholder="8자 이상"></div>
-  <div class="foot"><span class="err" id="err"></span><button class="btn ghost" id="logout">로그아웃</button><button class="btn" id="meSave">저장</button></div></div>`);
-}
-async function saveMe(){
-  const v=$("#nk").value.trim().slice(0,30),pw=$("#npw").value;
-  if(pw&&pw.length<8){$("#err").textContent="비밀번호는 8자 이상으로 해 주세요.";return}
-  const r=await S.sb.from("profiles").upsert({id:S.uid,nick:v,updated_at:new Date().toISOString()});
-  if(r.error){$("#err").textContent="닉네임을 저장하지 못했어요.";return}
-  if(pw){const u=await S.sb.auth.updateUser({password:pw});if(u.error){$("#err").textContent="비밀번호를 바꾸지 못했어요: "+u.error.message;return}}
-  closeOv();loadAll();
+  closeOv();await loadAll();render();
 }
 
 /* ---------- routing & events ---------- */
 function route(){
-  if(!S.uid){for(const x of["table","chars","mine"])$("#v-"+x).hidden=true;$("#v-login").hidden=false;$("#nav").hidden=true;return}
-  $("#v-login").hidden=true;$("#nav").hidden=false;
-  const h=location.hash.slice(1),v=["table","chars","mine"].includes(h)?h:"table";S.view=v;
-  for(const x of["table","chars","mine"])$("#v-"+x).hidden=x!==v;
+  const named=!!S.me&&members().includes(S.me);
+  const stage=S.edit?(named?"in":"pick"):(S.view?"in":"start");
+  $("#v-start").hidden=stage!=="start";$("#v-pick").hidden=stage!=="pick";
+  const inside=stage==="in";$("#nav").hidden=!inside;$("#meBtn").hidden=!inside;
+  $("#mineTab").hidden=!S.edit;
+  document.querySelectorAll("[data-new]").forEach(b=>b.hidden=!S.edit);
+  let h=location.hash.slice(1);if(h==="mine"&&!S.edit)h="table";
+  const v=["table","chars","mine"].includes(h)?h:"table";
+  for(const x of["table","chars","mine"])$("#v-"+x).hidden=!inside||x!==v;
   document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  meLabel();if(stage==="pick")drawPick();
 }
 addEventListener("hashchange",route);
 document.addEventListener("click",e=>{
@@ -437,55 +460,60 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("button,[data-zoom]");if(!t)return;
   if(t.matches("[data-close]"))closeOv();
   else if(t.dataset.zoom!==undefined&&t.src){$("#zoom img").src=t.src;$("#zoom").hidden=false}
-  else if(t.dataset.z)openZ(+t.dataset.z);
+  else if(t.dataset.me){S.me=t.dataset.me;store.set("wiki.me",S.me);route();render()}
+  else if(t.id==="meBtn")openMenu();
+  else if(t.id==="viewBtn"){S.view=true;store.set("wiki.view","1");route();render()}
+  else if(t.id==="mName"){S.me="";store.set("wiki.me","");closeOv();route()}
+  else if(t.id==="mTrash")openTrash();
+  else if(t.id==="mBackup")backup();
+  else if(t.dataset.restore)restore(t.dataset.restore);
+  else if(t.id==="mOut"){closeOv();S.view=false;store.set("wiki.view","");if(S.edit){S.sb.auth.signOut();S.edit=false}route()}
+  else if(t.dataset.mode){S.mode=t.dataset.mode;store.set("wiki.mode",S.mode);S.hl="";drawTable()}
   else if(t.dataset.hl!==undefined){S.hl=S.hl===t.dataset.hl?"":t.dataset.hl;drawTable()}
+  else if(t.dataset.z)openZ(+t.dataset.z);
   else if(t.dataset.open)openChar(t.dataset.open);
-  else if(t.dataset.new!==undefined)openEditor(null,+t.dataset.new||1);
+  else if(t.dataset.new!==undefined)openEditor(null,+t.dataset.new||0);
   else if(t.dataset.edit)openEditor(t.dataset.edit);
-  else if(t.dataset.pick)$("#nk").value=t.dataset.pick;
+  else if(t.dataset.st){
+    const k=t.dataset.st,v=t.dataset.v;E.st[k]=E.st[k]===v?undefined:v;
+    const w=$("#w-"+k),inp=$("#f-"+k);w.classList.toggle("off",!!E.st[k]);inp.disabled=!!E.st[k];
+    w.querySelectorAll("[data-st]").forEach(bb=>bb.setAttribute("aria-pressed",E.st[k]===bb.dataset.v));
+    if(!E.st[k])inp.focus();
+  }
   else if(t.id==="save")save();
-  else if(t.id==="del")$("#delWrap").innerHTML=`<span>정말 지울까요?</span><button class="btn danger" id="delYes">지우기</button>`;
+  else if(t.id==="del")$("#delWrap").innerHTML=`<span style="margin-right:8px">휴지통으로 옮길까요?</span><button class="btn danger" id="delYes">옮기기</button>`;
   else if(t.id==="delYes")del(E.id);
   else if(t.dataset.irm!==undefined){E.imgs.splice(+t.dataset.irm,1);drawImgs()}
-  else if(t.id==="meBtn")openMe();
-  else if(t.id==="meSave")saveMe();
-  else if(t.id==="logout")S.sb.auth.signOut().then(()=>{closeOv()});
 });
 document.addEventListener("change",e=>{
   const t=e.target;
   if(t.id==="upl")upload(t.files).then(()=>t.value="");
-  else if(t.dataset.ipub!==undefined)E.imgs[+t.dataset.ipub].pub=t.checked;
-  else if(t.dataset.cov!==undefined)E.cover=E.imgs[+t.dataset.cov].path;
+  else if(t.dataset.cov!==undefined)E.cover=E.imgs[+t.dataset.cov];
   else if(t.id==="who")drawLists();
 });
 $("#q").addEventListener("input",drawLists);
+$("#gate").addEventListener("submit",async e=>{
+  e.preventDefault();const b=$("#gateBtn");b.disabled=true;$("#gerr").textContent="";
+  const {error}=await S.sb.auth.signInWithPassword({email:EDITOR_EMAIL,password:$("#pw").value});
+  b.disabled=false;$("#pw").value="";
+  if(error){$("#gerr").textContent="비밀번호가 맞지 않아요.";return}
+  S.edit=true;await loadAll();route();render();
+});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#zoom").hidden)$("#zoom").hidden=true;else if(!$("#ov").hidden&&!E)closeOv()}});
 $("#sheet").addEventListener("dragover",e=>{if(E)e.preventDefault()});
 $("#sheet").addEventListener("drop",e=>{if(E){e.preventDefault();upload(e.dataTransfer.files)}});
-$("#loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();const b=$("#loginBtn");b.disabled=true;$("#loginErr").textContent="";
-  const {error}=await S.sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});
-  b.disabled=false;if(error)$("#loginErr").textContent="이메일이나 비밀번호가 맞지 않아요.";
-});
 
 /* ---------- start ---------- */
-let refreshAt=0,urlsAt=Date.now();
-async function onSession(session){
-  const uid=session&&session.user?session.user.id:null;
-  if(uid===S.uid)return;
-  S.uid=uid;S.urls={};route();meLabel();
-  if(!uid){status("");S.pub=[];S.mine=[];return}
-  status("불러오는 중…");await loadAll();
-  if(!S.profiles[uid]){await S.sb.from("profiles").upsert({id:uid,nick:""});openMe()}
-}
-if(!window.supabase||!cfg.SUPABASE_URL||/YOUR-/.test(cfg.SUPABASE_URL+cfg.SUPABASE_ANON_KEY)){
-  status("설정이 아직 안 됐어요. config.js에 Supabase 주소와 anon 키를 넣어 주세요.");
-}else{
+(async()=>{
+  if(!window.supabase){status("화면을 불러오지 못했어요.");return}
   S.sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
-  S.sb.auth.onAuthStateChange((_ev,session)=>{setTimeout(()=>onSession(session),0)});
-  S.sb.auth.getSession().then(({data})=>{onSession(data.session);if(!data.session){status("");route()}});
-  addEventListener("focus",()=>{if(S.uid&&!E&&Date.now()-refreshAt>60000){refreshAt=Date.now();if(Date.now()-urlsAt>5*3600e3){S.urls={};urlsAt=Date.now()}loadAll()}});
-}
+  const {data:{session}}=await S.sb.auth.getSession();S.edit=!!session;
+  S.sb.auth.onAuthStateChange((ev,ss)=>{if(ev==="SIGNED_OUT"&&S.edit){S.edit=false;setTimeout(route,0)}});
+  if(!(await loadAll()))return;
+  route();render();
+  let last=Date.now();
+  addEventListener("focus",async()=>{if(!E&&Date.now()-last>30000){last=Date.now();if(await loadAll())render()}});
+})();
 }
 </script>
 </body>
