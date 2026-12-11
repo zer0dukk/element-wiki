@@ -128,6 +128,24 @@ textarea{min-height:96px;resize:vertical}
 .sec{margin-bottom:24px}
 .sec h3{font-size:24px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px}
 .sec p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.doc{max-width:720px;margin-top:22px}
+.doc .cov{width:100%;max-height:560px;object-fit:contain;background:var(--soft);border-radius:14px;display:block;cursor:zoom-in}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.tg{background:var(--soft);border-radius:99px;padding:5px 14px;font-size:15px}
+.rows{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr)}
+.rows dt,.rows dd{padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+.rows dt{color:var(--mut)}.rows dd{overflow-wrap:anywhere}
+.pre{white-space:pre-wrap}
+.sw{display:inline-block;width:20px;height:20px;border-radius:4px;border:1px solid #bbb;vertical-align:-4px;margin-right:8px}
+.hex{margin-right:10px}.cn{color:var(--mut);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.ch{border-radius:8px;padding:3px 11px;font-size:15px;border:1px solid}
+.ch.lk{background:#e8f4fd;border-color:#a9d3f5;color:#1769aa}
+.ch.dl{background:#fdecec;border-color:#f3b7b7;color:#c62828}
+.rel{margin:0;padding-left:18px}.rel li{margin:2px 0}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:640px){.row3{grid-template-columns:minmax(0,1fr)}}
+.crow{display:flex;gap:8px}.crow input[type=color]{width:52px;height:44px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--bg);flex:none}
+@media(max-width:520px){.rows{grid-template-columns:84px minmax(0,1fr)}}
 .lookbox{background:var(--soft);border-radius:14px;padding:16px 18px;margin-bottom:24px}
 .lookbox h3{border:0;padding:0;margin-bottom:6px}
 .pill{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid #bbb;color:#555;background:var(--bg)}
@@ -227,16 +245,26 @@ const cat=z=>{for(const k in SETS)if(SETS[k].includes(z))return k;if(z>=57&&z<=7
 const pos=z=>z==1?[1,1]:z==2?[1,18]:z<=10?[2,z<=4?z-2:z+8]:z<=18?[3,z<=12?z-10:z]:z<=36?[4,z-18]:z<=54?[5,z-36]:z<=56?[6,z-54]:z<=71?[9,z-54]:z<=86?[6,z-68]:z<=88?[7,z-86]:z<=103?[10,z-86]:[7,z-100];
 const el=z=>ELS[z-1]||["?","?"];
 const FIELDS=[
+  {k:"tags",l:"대표 키워드",t:"in",ph:"#키워드 최대 5개"},
   {k:"intro",l:"한 줄 소개",t:"in"},
-  {k:"age",l:"나이",t:"in",info:1},{k:"height",l:"키",t:"in",info:1},
-  {k:"bday",l:"생일",t:"in",info:1},{k:"likes",l:"좋아하는 것",t:"in",info:1},
-  {k:"look",l:"외형 설명",t:"ta",look:1,ph:"머리색, 눈색, 옷차림, 특징"},
-  {k:"personality",l:"성격",t:"ta"},{k:"ability",l:"능력·특기",t:"ta"},
-  {k:"story",l:"설정·스토리",t:"ta"},{k:"relations",l:"관계",t:"ta"},{k:"trivia",l:"TMI·기타",t:"ta"}
+  {k:"age",l:"나이",t:"in"},{k:"height",l:"키",t:"in"},{k:"bday",l:"생일",t:"in"},
+  {k:"color",l:"지향색",t:"color"},
+  {k:"look",l:"외모",t:"ta"},
+  {k:"personality",l:"성격",t:"ta"},
+  {k:"likes",l:"좋아하는 것",t:"in",ph:"쉼표로 구분"},
+  {k:"dislikes",l:"싫어하는 것",t:"in",ph:"쉼표로 구분"},
+  {k:"traits",l:"특징",t:"ta"},
+  {k:"relations",l:"관계",t:"ta",ph:"대상: 내용 (한 줄에 하나)"},
+  {k:"ability",l:"능력·특기",t:"ta"},{k:"story",l:"설정·스토리",t:"ta"},{k:"trivia",l:"TMI·기타",t:"ta"}
 ];
+const splitList=s=>String(s||"").split(/[,，\n]/).map(x=>x.trim()).filter(Boolean).slice(0,20);
+const splitTags=s=>String(s||"").split(/[\s,#]+/).map(x=>x.trim()).filter(Boolean).slice(0,5);
+const okHex=s=>/^#[0-9a-f]{6}$/i.test(s||"");
 const STATES={tbd:"설정 미정",priv:"비공개 정보예요"};
 const MEMBER_COLORS={"지민":"var(--p1)","지원":"var(--p2)","연우":"var(--p3)","재희":"var(--p4)"};
 const EXTRA=["#eef8ea","#fdeede","#efefef"];
+const taken=(z,id)=>S.chars.some(c=>c.z===z&&c.id!==id);
+const freeZ=()=>+Object.keys(S.assign).find(k=>S.assign[k]===S.me&&!taken(+k))||0;
 const canEdit=z=>!!(S.edit&&S.me&&S.assign[z]===S.me);
 const MEMBER_ORDER=["지민","지원","연우","재희"];
 const BUCKET="images";
@@ -261,8 +289,9 @@ const imgUrl=p=>okPath(p)?`${cfg.SUPABASE_URL}/storage/v1/object/public/${BUCKET
 function norm(d){
   const f={},st={},src=d.fields&&typeof d.fields=="object"?d.fields:{},ss=d.states&&typeof d.states=="object"?d.states:{};
   for(const x of FIELDS){f[x.k]=str(src[x.k]);if(STATES[ss[x.k]])st[x.k]=ss[x.k]}
+  f.colorName=str(src.colorName).slice(0,30);
   const imgs=Array.isArray(d.images)?d.images.filter(okPath):[];
-  return{deleted:!!d.deleted_at,id:d.id,owner:str(d.owner).slice(0,20),z:zOf(d.z),name:el(zOf(d.z))[1],f,st,imgs,cover:okPath(d.cover)&&imgs.includes(d.cover)?d.cover:(imgs[0]||null)};
+  return{deleted:!!d.deleted_at,id:d.id,owner:str(d.owner).slice(0,20),z:zOf(d.z),name:str(d.name).slice(0,60)||el(zOf(d.z))[1],f,st,imgs,cover:okPath(d.cover)&&imgs.includes(d.cover)?d.cover:(imgs[0]||null)};
 }
 const sorted=()=>S.chars.slice().sort((a,b)=>a.z-b.z||a.name.localeCompare(b.name));
 
@@ -286,7 +315,7 @@ function openMenu(){
 }
 function openTrash(){
   S.open=null;
-  const rows=S.trash.slice().sort((a,b)=>a.z-b.z).map(c=>`<div class="tr"><span>${c.z} ${esc(el(c.z)[1])} · <b>${esc(c.name)}</b> · ${esc(c.owner)}</span>${canEdit(c.z)?`<button class="btn ghost" data-restore="${esc(c.id)}">되살리기</button>`:""}</div>`).join("");
+  const rows=S.trash.slice().sort((a,b)=>a.z-b.z).map(c=>`<div class="tr"><span>${c.z} ${esc(el(c.z)[1])} · <b>${esc(c.name)}</b> · ${esc(c.owner)}</span>${canEdit(c.z)?(taken(c.z)?`<span style="color:var(--mut);font-size:14px">이 원소에 다른 캐릭터 있음</span>`:`<button class="btn ghost" data-restore="${esc(c.id)}">되살리기</button>`):""}</div>`).join("");
   show(`<div class="ed"><h2>휴지통</h2>${rows||'<p style="color:var(--mut)">비어 있음</p>'}</div>`);
 }
 async function restore(id){
@@ -327,7 +356,7 @@ function drawTable(){
 /* ---------- lists ---------- */
 function card(c){
   const [s,k]=el(c.z);
-  return `<button class="card" data-open="${esc(c.id)}"><div class="pic">${c.cover?`<img src="${esc(imgUrl(c.cover))}" alt="" loading="lazy">`:esc(s)}</div><div class="t"><h3>${esc(c.name)}</h3><div class="sub">${c.z} ${esc(s)}</div><div class="sub"><span class="chip" style="background:${colorOf(c.owner)}"></span>${esc(c.owner)}</div></div></button>`;
+  return `<button class="card" data-open="${esc(c.id)}"><div class="pic">${c.cover?`<img src="${esc(imgUrl(c.cover))}" alt="" loading="lazy">`:esc(s)}</div><div class="t"><h3>${esc(c.name)}</h3><div class="sub">${c.z} ${esc(s)} ${esc(k)}</div><div class="sub"><span class="chip" style="background:${colorOf(c.owner)}"></span>${esc(c.owner)}</div></div></button>`;
 }
 function drawLists(){
   const q=$("#q").value.trim().toLowerCase(),who=$("#who").value;
@@ -352,42 +381,51 @@ function openZ(z){
   S.open={t:"z",z};const[s,k]=el(z),cs=sorted().filter(c=>c.z===z),m=S.assign[z];
   show(`<div class="hero">${bigTile(z)}<div><h2>${esc(k)} <span style="font-size:.55em;color:var(--mut)">${esc(s)}</span></h2><p>${z}번 원소 · ${CATN[cat(z)]}</p>${m?`<p><span class="chip" style="background:${colorOf(m)};width:14px;height:14px"></span>담당 ${esc(m)}</p>`:""}</div></div>
   <div class="list"><h3>${cs.length?`이 원소의 캐릭터 ${cs.length}명`:"캐릭터 문서 없음"}</h3>${cs.length?`<div class="grid">${cs.map(card).join("")}</div>`:""}</div>
-  ${canEdit(z)?`<div class="acts"><button class="btn" data-new="${z}">${esc(k)} 캐릭터 문서 만들기</button></div>`:""}`);
+  ${canEdit(z)&&!cs.length?`<div class="acts"><button class="btn" data-new="${z}">${esc(k)} 캐릭터 문서 만들기</button></div>`:""}`);
 }
 const shown=(c,k)=>c.st[k]?`<span class="pill${c.st[k]==="priv"?" priv":""}">${STATES[c.st[k]]}</span>`:esc(c.f[k]);
 const has=(c,k)=>!!(c.st[k]||c.f[k]);
+function valOf(c,x){
+  if(c.st[x.k])return shown(c,x.k);
+  const v=c.f[x.k];
+  if(x.k==="color"){const hex=okHex(v)?v:"";return `${hex?`<span class="sw" style="background:${hex}"></span><b class="hex">${esc(hex.toUpperCase())}</b>`:""}${c.f.colorName?`<span class="cn">${esc(c.f.colorName)}</span>`:""}`}
+  if(x.k==="likes"||x.k==="dislikes")return `<span class="chips">${splitList(v).map(t=>`<span class="ch ${x.k==="likes"?"lk":"dl"}">${esc(t)}</span>`).join("")}</span>`;
+  if(x.k==="relations")return `<ul class="rel">${v.split("\n").map(t=>t.trim()).filter(Boolean).map(t=>{const m=t.match(/^([^:：]{1,40})[:：]\s*(.*)$/);return `<li>${m?`<b>${esc(m[1].trim())}</b>: ${esc(m[2])}`:esc(t)}</li>`}).join("")}</ul>`;
+  return `<span class="pre">${esc(v)}</span>`;
+}
 function openChar(id){
   const c=S.chars.find(x=>x.id===id);if(!c){closeOv();return}
   S.open={t:"c",id};const[s,k]=el(c.z);
-  const info=FIELDS.filter(x=>x.info&&has(c,x.k)).map(x=>`<dt>${x.l}</dt><dd>${shown(c,x.k)}</dd>`).join("");
-  const look=has(c,"look")?`<div class="lookbox"><h3>외형</h3>${c.st.look?shown(c,"look"):`<p style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(c.f.look)}</p>`}</div>`:"";
-  const secs=FIELDS.filter(x=>x.t==="ta"&&!x.look&&has(c,x.k)).map(x=>`<div class="sec"><h3>${x.l}</h3>${c.st[x.k]?shown(c,x.k):`<p>${esc(c.f[x.k])}</p>`}</div>`).join("");
+  const tags=c.st.tags?`<div class="tags">${shown(c,"tags")}</div>`:splitTags(c.f.tags).length?`<div class="tags">${splitTags(c.f.tags).map(t=>`<span class="tg">#${esc(t)}</span>`).join("")}</div>`:"";
+  const showColor=x=>x.k!=="color"||c.st.color||okHex(c.f.color)||c.f.colorName;
+  const rows=[`<dt>이름</dt><dd>${esc(c.name)}</dd>`,...FIELDS.filter(x=>x.k!=="tags"&&x.k!=="intro"&&has(c,x.k)&&showColor(x)).map(x=>`<dt>${x.l}</dt><dd>${valOf(c,x)}</dd>`)].join("");
   const gal=c.imgs.length>1?`<div class="sec"><h3>사진</h3><div class="gal">${c.imgs.map(p=>`<img src="${esc(imgUrl(p))}" data-zoom alt="${esc(c.name)} 사진" loading="lazy">`).join("")}</div></div>`:"";
   const mine=canEdit(c.z);
-  show(`<div class="hero">${bigTile(c.z)}<div><h2>${esc(c.name)}</h2>${has(c,"intro")?`<p>${shown(c,"intro")}</p>`:""}<p><span class="chip" style="background:${colorOf(c.owner)};width:14px;height:14px"></span>${esc(c.owner)} 작성</p></div></div>
+  show(`<div class="hero">${bigTile(c.z)}<div><h2>${esc(c.name)}</h2>${has(c,"intro")?`<p>${shown(c,"intro")}</p>`:""}<p>${c.z}번 ${esc(k)} ${esc(s)}</p><p><span class="chip" style="background:${colorOf(c.owner)};width:14px;height:14px"></span>${esc(c.owner)} 작성</p></div></div>
   ${mine?`<div class="acts"><button class="btn" data-edit="${esc(c.id)}">편집</button></div>`:""}
-  <div class="wiki"><div>${look}${secs}${!look&&!secs?'<p style="color:var(--mut)">내용 없음</p>':""}${gal}</div>
-  <aside class="info">${c.cover?`<img src="${esc(imgUrl(c.cover))}" alt="${esc(c.name)} 대표 사진" data-zoom>`:""}<h3>${esc(c.name)}</h3><dl><dt>원소</dt><dd>${c.z} ${esc(s)} ${esc(k)}</dd><dt>분류</dt><dd>${CATN[cat(c.z)]}</dd><dt>작가</dt><dd>${esc(c.owner)}</dd>${info}</dl></aside></div>`);
+  <div class="doc">${c.cover?`<img class="cov" src="${esc(imgUrl(c.cover))}" alt="${esc(c.name)} 대표 사진" data-zoom>`:""}${tags}<dl class="rows">${rows}</dl>${gal}</div>`);
 }
 
 /* ---------- editor ---------- */
 function openEditor(id,z){
   S.open=null;
   const base=id?S.chars.find(c=>c.id===id):null;
-  if(!z){z=+Object.keys(S.assign).find(k=>S.assign[k]===S.me&&!S.chars.some(c=>c.z===+k))||+Object.keys(S.assign).find(k=>S.assign[k]===S.me)||0}
-  if(!canEdit(base?base.z:z))return;
+  if(!z)z=freeZ();
+  if(!canEdit(base?base.z:z)||(!base&&taken(z)))return;
   E=base?JSON.parse(JSON.stringify(base)):{id:null,z,name:"",f:{},st:{},imgs:[],cover:null};
+  if(base&&base.name===el(base.z)[1])E.name="";
   E.orig=base?base.imgs.slice():[];E.uploading=0;
-  const opts=ELS.map(([s,k],i)=>!canEdit(i+1)?"":`<option value="${i+1}"${i+1===E.z?" selected":""}>${i+1} ${s} ${k}${S.assign[i+1]?" · "+esc(S.assign[i+1]):""}</option>`).join("");
+  const opts=ELS.map(([s,k],i)=>!canEdit(i+1)||taken(i+1,E.id)?"":`<option value="${i+1}"${i+1===E.z?" selected":""}>${i+1} ${s} ${k}${S.assign[i+1]?" · "+esc(S.assign[i+1]):""}</option>`).join("");
   const stBtns=x=>`<span class="st">${Object.entries(STATES).map(([v,l])=>`<button type="button" data-st="${x.k}" data-v="${v}" aria-pressed="${E.st[x.k]===v}">${l}</button>`).join("")}</span>`;
-  const fld=x=>`<div class="fld${E.st[x.k]?" off":""}${x.look?" lookf":""}" id="w-${x.k}"><div class="l"><label for="f-${x.k}">${x.l}</label>${stBtns(x)}</div>${x.t==="ta"?`<textarea id="f-${x.k}" data-f="${x.k}"${x.ph?` placeholder="${esc(x.ph)}"`:""}${E.st[x.k]?" disabled":""}>${esc(E.f[x.k]||"")}</textarea>`:`<input type="text" id="f-${x.k}" data-f="${x.k}" value="${esc(E.f[x.k]||"")}"${E.st[x.k]?" disabled":""}>`}</div>`;
-  const infos=FIELDS.filter(x=>x.info),rest=FIELDS.filter(x=>!x.info);
+  const fld=x=>`<div class="fld${E.st[x.k]?" off":""}${x.look?" lookf":""}" id="w-${x.k}"><div class="l"><label for="f-${x.k}">${x.l}</label>${stBtns(x)}</div>${x.t==="color"?`<div class="crow"><input type="color" id="f-color" data-f="color" value="${okHex(E.f.color)?E.f.color:"#000000"}"${E.st.color?" disabled":""}><input type="text" id="f-colorName" data-f="colorName" value="${esc(E.f.colorName||"")}" placeholder="색 이름" maxlength="30"${E.st.color?" disabled":""}></div>`:x.t==="ta"?`<textarea id="f-${x.k}" data-f="${x.k}"${x.ph?` placeholder="${esc(x.ph)}"`:""}${E.st[x.k]?" disabled":""}>${esc(E.f[x.k]||"")}</textarea>`:`<input type="text" id="f-${x.k}" data-f="${x.k}" value="${esc(E.f[x.k]||"")}"${x.ph?` placeholder="${esc(x.ph)}"`:""}${E.st[x.k]?" disabled":""}>`}</div>`;
   show(`<div class="ed"><h2>${id?"캐릭터 편집":"새 캐릭터"}</h2>
   <div class="fld"><div class="l"><label for="f-z">원소</label></div><select id="f-z">${opts}</select></div>
-  ${fld(rest[0])}<div class="row">${infos.map(fld).join("")}</div>
   <div class="fld"><div class="l"><label>사진</label></div><label class="drop"><input type="file" id="upl" accept="image/jpeg,image/png,image/webp,image/gif" multiple>+ 사진 추가</label><div class="imgs" id="imgs"></div></div>
-  ${rest.slice(1).map(fld).join("")}
+  <div class="row"><div class="fld"><div class="l"><label for="f-name">이름</label></div><input type="text" id="f-name" value="${esc(E.name)}" maxlength="60" placeholder="${esc(el(E.z)[1])}"></div>${fld(FIELDS.find(x=>x.k==="intro"))}</div>
+  <div class="row3">${["age","height","bday"].map(k=>fld(FIELDS.find(x=>x.k===k))).join("")}</div>
+  ${FIELDS.filter(x=>!["intro","age","height","bday"].includes(x.k)).map(fld).join("")}
   <div class="foot"><span class="err" id="err"></span>${id?`<span id="delWrap"><button class="btn danger" id="del">삭제</button></span>`:""}<button class="btn ghost" data-close>취소</button><button class="btn" id="save">저장</button></div></div>`);
+  $("#f-color").addEventListener("input",()=>{if(E)E.colorSet=1});
   drawImgs();
 }
 function drawImgs(){
@@ -423,17 +461,18 @@ async function upload(files){
   }
 }
 function readForm(){
-  E.z=zOf($("#f-z").value);E.name=el(E.z)[1];
+  E.z=zOf($("#f-z").value);E.name=$("#f-name").value.trim().slice(0,60);
   document.querySelectorAll("[data-f]").forEach(i=>E.f[i.dataset.f]=i.value.trim());
 }
 async function save(){
   readForm();
   if(!canEdit(E.z)){$("#err").textContent="담당 원소만 편집할 수 있어요.";return}
+  if(taken(E.z,E.id)){$("#err").textContent="이 원소에는 이미 캐릭터가 있어요.";return}
   if(E.uploading){$("#err").textContent="사진을 올리는 중이에요.";return}
   const b=$("#save");b.disabled=true;b.textContent="저장 중…";$("#err").textContent="";
-  const f={},st={};FIELDS.forEach(x=>{if(E.st[x.k])st[x.k]=E.st[x.k];else if(E.f[x.k])f[x.k]=E.f[x.k]});
+  const f={},st={};FIELDS.forEach(x=>{if(E.st[x.k])st[x.k]=E.st[x.k];else if(E.f[x.k])f[x.k]=E.f[x.k]});if(!E.st.color&&E.f.colorName)f.colorName=E.f.colorName;if(f.color&&!E.colorSet&&!E.f.colorName&&f.color==="#000000"&&!(E.id&&S.chars.find(c=>c.id===E.id)?.f.color))delete f.color;
   const cover=E.imgs.includes(E.cover)?E.cover:(E.imgs[0]||null);
-  const row={owner:E.id?E.owner:S.me,z:E.z,name:E.name,fields:f,states:st,images:E.imgs,cover,updated_at:new Date().toISOString()};
+  const row={owner:E.id?E.owner:S.me,z:E.z,name:E.name||el(E.z)[1],fields:f,states:st,images:E.imgs,cover,updated_at:new Date().toISOString()};
   const q=E.id?S.sb.from("characters").update(row).eq("id",E.id).select("id").single():S.sb.from("characters").insert(row).select("id").single();
   const {data,error}=await q;
   if(error){b.disabled=false;b.textContent="저장";$("#err").textContent="저장하지 못했어요.";console.error(error);return}
@@ -452,7 +491,7 @@ function route(){
   $("#v-start").hidden=stage!=="start";$("#v-pick").hidden=stage!=="pick";
   const inside=stage==="in";$("#nav").hidden=!inside;$("#meBtn").hidden=!inside;
   $("#mineTab").hidden=!S.edit;
-  document.querySelectorAll("[data-new]").forEach(b=>b.hidden=!S.edit);
+  document.querySelectorAll("[data-new]").forEach(b=>b.hidden=!S.edit||!freeZ());
   let h=location.hash.slice(1);if(h==="mine"&&!S.edit)h="table";
   const v=["table","chars","mine"].includes(h)?h:"table";
   for(const x of["table","chars","mine"])$("#v-"+x).hidden=!inside||x!==v;
@@ -482,9 +521,9 @@ document.addEventListener("click",e=>{
   else if(t.dataset.edit)openEditor(t.dataset.edit);
   else if(t.dataset.st){
     const k=t.dataset.st,v=t.dataset.v;E.st[k]=E.st[k]===v?undefined:v;
-    const w=$("#w-"+k),inp=$("#f-"+k);w.classList.toggle("off",!!E.st[k]);inp.disabled=!!E.st[k];
+    const w=$("#w-"+k);w.classList.toggle("off",!!E.st[k]);w.querySelectorAll("input:not([type=file]),textarea").forEach(i=>i.disabled=!!E.st[k]);
     w.querySelectorAll("[data-st]").forEach(bb=>bb.setAttribute("aria-pressed",E.st[k]===bb.dataset.v));
-    if(!E.st[k])inp.focus();
+    if(!E.st[k])w.querySelector("input:not([type=file]),textarea")?.focus();
   }
   else if(t.id==="save")save();
   else if(t.id==="del")$("#delWrap").innerHTML=`<span style="margin-right:8px">휴지통으로 옮길까요?</span><button class="btn danger" id="delYes">옮기기</button>`;
